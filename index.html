@@ -12,7 +12,7 @@
           <span class="mark"></span>
           <div>
             <h1>SHARP Gaussian Playground</h1>
-            <p>Image to 3DGS preview for Apple ml-sharp outputs</p>
+            <p>WebGPU viewer for Apple ml-sharp Gaussian splats</p>
           </div>
         </div>
 
@@ -23,6 +23,19 @@
             <span>Choose or drop a source photo for SHARP</span>
           </div>
           <img id="imagePreview" alt="" />
+        </section>
+
+        <section class="notice-panel" id="hostingNotice">
+          <h2>Hosted viewer mode</h2>
+          <p>
+            GitHub Pages can load and view existing `.ply` splats, but it cannot
+            run Apple `ml-sharp` or generate splats from images.
+          </p>
+          <ol>
+            <li>Install `ml-sharp` locally.</li>
+            <li>Run `sharp predict -i ./images -o ./gaussians`.</li>
+            <li>Drop the generated `.ply` file into this viewer.</li>
+          </ol>
         </section>
 
         <section class="command-panel">

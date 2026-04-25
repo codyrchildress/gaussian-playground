@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "build": "vite build",
+    "build:pages": "vite build --base=/gaussian-playground/",
     "preview": "npm run build && set NODE_ENV=production&& node server.js"
   },
   "dependencies": {

@@ -15,6 +15,10 @@ const port = Number(process.env.PORT || 5173);
 
 await mkdir(runsDir, { recursive: true });
 
+app.get("/api/health", (_req, res) => {
+  res.json({ generation: true });
+});
+
 app.post("/api/generate", upload.single("image"), async (req, res) => {
   if (!req.file) {
     res.status(400).json({ error: "Upload an image first." });

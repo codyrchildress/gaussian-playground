@@ -14,6 +14,7 @@ const plyInput = document.querySelector("#plyInput");
 const copyCommand = document.querySelector("#copyCommand");
 const generateSplat = document.querySelector("#generateSplat");
 const sharpCommand = document.querySelector("#sharpCommand");
+const hostingNotice = document.querySelector("#hostingNotice");
 
 const VERTEX_SIZE = 8;
 const MAX_DEMO_SPLATS = 4200;
@@ -24,6 +25,7 @@ let camera = createCamera();
 let pointer = null;
 let lastTime = performance.now();
 let selectedImage = null;
+let generationAvailable = false;
 
 init().catch((error) => {
   console.error(error);
@@ -33,6 +35,7 @@ init().catch((error) => {
 async function init() {
   renderer = await createRenderer(canvas);
   setScene(scene, "Demo gaussian cloud");
+  await detectGenerationSupport();
   bindUi();
   requestAnimationFrame(frame);
 }
@@ -58,8 +61,10 @@ function bindUi() {
     selectedImage = file;
     imagePreview.src = URL.createObjectURL(file);
     imagePreview.classList.add("visible");
-    generateSplat.disabled = false;
-    statusEl.textContent = `Ready to generate: ${file.name}`;
+    generateSplat.disabled = !generationAvailable;
+    statusEl.textContent = generationAvailable
+      ? `Ready to generate locally: ${file.name}`
+      : `Previewing ${file.name}. Drop a generated .ply to view it here.`;
   });
 
   plyInput.addEventListener("change", () => {
@@ -109,6 +114,19 @@ function bindUi() {
   }, { passive: false });
 }
 
+async function detectGenerationSupport() {
+  try {
+    const response = await fetch("/api/health", { cache: "no-store" });
+    generationAvailable = response.ok;
+  } catch {
+    generationAvailable = false;
+  }
+
+  document.body.classList.toggle("static-host", !generationAvailable);
+  generateSplat.disabled = true;
+  if (hostingNotice) hostingNotice.hidden = generationAvailable;
+}
+
 function setupDropZone(zone, onFile) {
   zone.addEventListener("dragover", (event) => {
     event.preventDefault();
@@ -136,6 +154,11 @@ async function loadPlyFile(file) {
 }
 
 async function generateFromImage(file) {
+  if (!generationAvailable) {
+    statusEl.textContent = "Generation is not available on static hosting. Generate a .ply locally with ml-sharp, then drop it into the viewer.";
+    return;
+  }
+
   generateSplat.disabled = true;
   generateSplat.textContent = "Running...";
   statusEl.textContent = "Running SHARP. The first run may download the model checkpoint.";

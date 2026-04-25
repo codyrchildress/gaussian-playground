@@ -88,6 +88,7 @@ h2 {
 }
 
 .drop-zone,
+.notice-panel,
 .command-panel,
 .controls {
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -149,10 +150,36 @@ h2 {
 }
 
 .command-panel,
+.notice-panel,
 .controls {
   display: grid;
   gap: 14px;
   padding: 16px;
+}
+
+.notice-panel {
+  border-color: rgba(248, 209, 111, 0.32);
+  background: rgba(248, 209, 111, 0.075);
+}
+
+.notice-panel[hidden] {
+  display: none;
+}
+
+.notice-panel p,
+.notice-panel li {
+  color: #d4cbbb;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.notice-panel ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.static-host #generateSplat {
+  display: none;
 }
 
 .section-title {
