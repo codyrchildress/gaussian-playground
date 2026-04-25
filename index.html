@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHARP Gaussian Playground</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="side-panel" aria-label="Scene controls">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <h1>SHARP Gaussian Playground</h1>
+            <p>Image to 3DGS preview for Apple ml-sharp outputs</p>
+          </div>
+        </div>
+
+        <section class="drop-zone" id="imageDrop">
+          <input id="imageInput" type="file" accept="image/*" />
+          <div class="drop-copy">
+            <strong>Input image</strong>
+            <span>Choose or drop a source photo for SHARP</span>
+          </div>
+          <img id="imagePreview" alt="" />
+        </section>
+
+        <section class="command-panel">
+          <div class="section-title">
+            <h2>Generate splats</h2>
+            <div class="button-row">
+              <button id="generateSplat" type="button" title="Run SHARP on this image" disabled>Generate</button>
+              <button id="copyCommand" type="button" title="Copy command">Copy</button>
+            </div>
+          </div>
+          <pre><code id="sharpCommand">git clone https://github.com/apple/ml-sharp
+cd ml-sharp
+conda create -n sharp python=3.13
+conda activate sharp
+pip install -r requirements.txt
+sharp predict -i ./images -o ./gaussians</code></pre>
+        </section>
+
+        <section class="drop-zone compact" id="plyDrop">
+          <input id="plyInput" type="file" accept=".ply" />
+          <div class="drop-copy">
+            <strong>Load SHARP .ply</strong>
+            <span>Drop the generated gaussian splat file here</span>
+          </div>
+        </section>
+
+        <section class="controls">
+          <div class="section-title">
+            <h2>Viewer</h2>
+            <button id="resetCamera" type="button" title="Reset camera">Reset</button>
+          </div>
+
+          <label>
+            Splat scale
+            <input id="splatScale" type="range" min="0.2" max="6" step="0.1" value="1.6" />
+          </label>
+          <label>
+            Exposure
+            <input id="exposure" type="range" min="0.35" max="2.5" step="0.05" value="1" />
+          </label>
+          <label class="check-row">
+            <input id="autoRotate" type="checkbox" />
+            Auto rotate
+          </label>
+        </section>
+
+        <p class="status" id="status">Loading WebGPU renderer...</p>
+      </aside>
+
+      <section class="viewer-panel">
+        <canvas id="viewport"></canvas>
+        <div class="hud">
+          <span id="sceneName">Demo gaussian cloud</span>
+          <span id="sceneStats">0 splats</span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
